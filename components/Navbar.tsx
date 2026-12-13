@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Globe, ChevronDown, Menu, X, Box, ArrowRight } from 'lucide-react';
+import { Globe, ChevronDown, Menu, X, Box, ArrowRight, Camera, Factory, LayoutGrid } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/lib/translations';
 
@@ -17,6 +17,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const [activeHash, setActiveHash] = useState('');
+
+  const isPhotobooth = pathname?.startsWith('/photobooth');
+  const isKamindustri = pathname?.startsWith('/kamindustri');
 
   useEffect(() => {
     const handleScrollAndHash = () => {
@@ -43,34 +46,64 @@ export default function Navbar() {
     setLangOpen(false);
   };
 
-  const navLinks = [
-    { href: '/', label: t.nav_home },
-    { href: '/produk', label: t.nav_products },
-    { href: '/website', label: t.nav_web },
-    { href: '/akademik', label: t.nav_academic },
-    { href: '/photobooth', label: t.nav_photobooth },
-    { href: '/#testimoni', label: t.nav_testimonials },
-    { href: '/#faq', label: t.nav_faq },
-    { href: '/#kontak', label: t.nav_contact },
-  ];
+  const navLinks = isPhotobooth
+    ? [
+        { href: '/', label: t.nav_portal },
+        { href: '/photobooth', label: 'KamiPhotoin' },
+        { href: '/digitalin', label: 'KamiDigitalin' },
+        { href: '/kamindustri', label: 'Kamindustri' },
+      ]
+    : isKamindustri
+    ? [
+        { href: '/', label: t.nav_portal },
+        { href: '/kamindustri', label: 'Kamindustri' },
+        { href: '/digitalin', label: 'KamiDigitalin' },
+        { href: '/photobooth', label: 'KamiPhotoin' },
+      ]
+    : [
+        { href: '/digitalin', label: t.nav_home },
+        { href: '/produk', label: t.nav_products },
+        { href: '/website', label: t.nav_web },
+        { href: '/akademik', label: t.nav_academic },
+        { href: '/digitalin#testimoni', label: t.nav_testimonials },
+        { href: '/digitalin#faq', label: t.nav_faq },
+        { href: '/digitalin#kontak', label: t.nav_contact },
+      ];
 
-  const waConsultUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo KamiDigitalin, saya ingin konsultasi mengenai layanan digital & aplikasi premium.")}`;
+  const waConsultUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    isPhotobooth
+      ? "Halo KamiPhotoin, saya ingin tanya jadwal & pemesanan Sewa Photobooth."
+      : isKamindustri
+      ? "Halo Kamindustri, saya ingin konsultasi solusi sistem & kebutuhan industri."
+      : "Halo KamiDigitalin, saya ingin konsultasi mengenai layanan digital & aplikasi premium."
+  )}`;
+
+  const brandHref = isPhotobooth ? '/photobooth' : isKamindustri ? '/kamindustri' : '/digitalin';
 
   return (
     <>
-      {/* Top Announcement Bar - Hidden on Mobile to keep HP clean & uncluttered */}
+      {/* Top Announcement & Unit Switcher Bar - Hidden on Mobile */}
       <aside className="hidden md:block bg-brand-900 text-white text-xs py-2 px-4 border-b border-brand-800">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 truncate">
-            <span className="bg-brand-500 text-white font-extrabold px-2 py-0.5 rounded text-[10px] tracking-wider uppercase shrink-0">
-              RESMI
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 bg-brand-700 hover:bg-brand-600 text-white font-bold px-2.5 py-0.5 rounded text-[10px] tracking-wider uppercase shrink-0 transition"
+            >
+              <LayoutGrid className="w-3 h-3" /> {t.nav_portal}
+            </Link>
+            <span className="text-brand-100 font-medium truncate">
+              {isPhotobooth
+                ? 'KamiPhotoin — Sewa Photobooth Event & Wisuda (@kamiphotoin)'
+                : isKamindustri
+                ? 'Kamindustri — Solusi Digitalisasi, Monitoring & Kebutuhan Industri'
+                : t.announcement_msg}
             </span>
-            <span className="text-brand-100 font-medium truncate">{t.announcement_msg}</span>
           </div>
           <div className="flex items-center gap-4 text-brand-200 shrink-0 text-xs">
-            <a href="https://www.instagram.com/kamidigitalin/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
-              @kamidigitalin
-            </a>
+            <Link href="/" className="hover:text-white transition font-medium">
+              {t.btn_switch_brand}
+            </Link>
             <a href={waConsultUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1 font-semibold">
               Customer Support WA <ArrowRight className="w-3 h-3" />
             </a>
@@ -81,33 +114,66 @@ export default function Navbar() {
       {/* Main Sticky Navbar */}
       <header className={`sticky top-0 z-50 transition-all duration-200 bg-white/95 backdrop-blur-md ${scrolled ? 'shadow-md border-b border-slate-200' : 'border-b border-slate-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-20 gap-4">
             {/* Brand Logo */}
-            <Link href="/" onClick={() => setActiveHash('')} className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-                <Box className="w-6 h-6 stroke-[2.5]" />
-              </div>
+            <Link href={brandHref} onClick={() => setActiveHash('')} className="flex items-center gap-3 group shrink-0">
+              {isPhotobooth ? (
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
+                  <Camera className="w-5 h-5" />
+                </div>
+              ) : isKamindustri ? (
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-900 to-amber-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                  <Factory className="w-5 h-5" />
+                </div>
+              ) : (
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                  <Box className="w-6 h-6 stroke-[2.5]" />
+                </div>
+              )}
+
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight leading-none">
-                  Kami<span className="text-brand-600">Digitalin</span>
-                </span>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
-                  Partner Transformasi Digital
-                </span>
+                {isPhotobooth ? (
+                  <>
+                    <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight leading-none">
+                      Kami<span className="text-purple-600">Photoin</span>
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
+                      Photobooth & Dokumentasi
+                    </span>
+                  </>
+                ) : isKamindustri ? (
+                  <>
+                    <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight leading-none">
+                      Kam<span className="text-amber-600">industri</span>
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
+                      Solusi Sistem & Industri
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-heading font-extrabold text-xl text-slate-900 tracking-tight leading-none">
+                      Kami<span className="text-brand-600">Digitalin</span>
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
+                      Partner Transformasi Digital
+                    </span>
+                  </>
+                )}
               </div>
             </Link>
 
             {/* Desktop Menu */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-6">
               {navLinks.map((link) => {
                 const isHashLink = link.href.includes('#');
                 const targetHash = isHashLink ? link.href.substring(link.href.indexOf('#')) : '';
                 
                 let isActive = false;
                 if (isHashLink) {
-                  isActive = pathname === '/' && activeHash === targetHash;
+                  isActive = pathname === '/digitalin' && activeHash === targetHash;
                 } else {
-                  isActive = pathname === link.href && (!activeHash || pathname !== '/');
+                  isActive = pathname === link.href && (!activeHash || pathname !== '/digitalin');
                 }
 
                 return (
@@ -121,7 +187,7 @@ export default function Navbar() {
                         setActiveHash('');
                       }
                     }}
-                    className={`font-semibold text-sm transition-colors relative py-1 ${
+                    className={`font-semibold text-sm whitespace-nowrap transition-colors relative py-1 ${
                       isActive ? 'text-brand-600 font-bold' : 'text-slate-600 hover:text-brand-600'
                     }`}
                   >
@@ -135,7 +201,17 @@ export default function Navbar() {
             </nav>
 
             {/* Actions & Switchers */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 shrink-0">
+              {/* Switch Unit Quick Pill on Mobile/Tablet/Desktop */}
+              <Link
+                href="/"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                title="Kembali ke Portal Pilihan (KamiPhotoin / KamiDigitalin / Kamindustri)"
+              >
+                <LayoutGrid className="w-3.5 h-3.5 text-brand-600" />
+                <span className="hidden xl:inline">{t.btn_switch_brand}</span>
+              </Link>
+
               {/* Language Selector */}
               <div className="relative">
                 <button
@@ -177,7 +253,7 @@ export default function Navbar() {
                 href={waConsultUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md shadow-brand-600/20 hover:shadow-lg transition-all"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md shadow-brand-600/20 hover:shadow-lg transition-all whitespace-nowrap"
               >
                 {t.btn_consult}
               </a>
@@ -186,7 +262,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+                className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -196,7 +272,14 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+          <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 font-bold text-brand-700 bg-brand-50 px-3 py-2.5 rounded-xl text-sm mb-2"
+            >
+              <LayoutGrid className="w-4 h-4" /> {t.nav_portal} ({t.btn_switch_brand})
+            </Link>
             {navLinks.map((link) => (
               <Link
                 key={link.href}

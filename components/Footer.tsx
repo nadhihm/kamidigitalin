@@ -33,13 +33,12 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-heading font-bold text-white text-base mb-4">{t.nav_home}</h4>
+            <h4 className="font-heading font-bold text-white text-base mb-4">{t.nav_portal}</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/" className="hover:text-brand-400 transition">{t.nav_home}</Link></li>
-              <li><Link href="/produk" className="hover:text-brand-400 transition">{t.nav_products}</Link></li>
-              <li><Link href="/website" className="hover:text-brand-400 transition">{t.nav_web}</Link></li>
-              <li><Link href="/akademik" className="hover:text-brand-400 transition">{t.nav_academic}</Link></li>
-              <li><Link href="/photobooth" className="hover:text-brand-400 transition">{t.nav_photobooth}</Link></li>
+              <li><Link href="/" className="hover:text-brand-400 transition">{t.nav_portal}</Link></li>
+              <li><Link href="/digitalin" className="hover:text-brand-400 transition">KamiDigitalin</Link></li>
+              <li><Link href="/photobooth" className="hover:text-brand-400 transition">KamiPhotoin</Link></li>
+              <li><Link href="/kamindustri" className="hover:text-brand-400 transition">Kamindustri</Link></li>
             </ul>
           </div>
 
@@ -47,10 +46,10 @@ export default function Footer() {
           <div>
             <h4 className="font-heading font-bold text-white text-base mb-4">{t.popular_badge}</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/produk" className="hover:text-brand-400 transition">ChatGPT Plus (GPT-5.6)</Link></li>
-              <li><Link href="/produk" className="hover:text-brand-400 transition">Google Drive 5TB</Link></li>
-              <li><Link href="/produk" className="hover:text-brand-400 transition">Canva Pro & CapCut Pro</Link></li>
-              <li><Link href="/website" className="hover:text-brand-400 transition">Website Domain .COM</Link></li>
+              <li><Link href="/produk" className="hover:text-brand-400 transition">{t.nav_products}</Link></li>
+              <li><Link href="/website" className="hover:text-brand-400 transition">{t.nav_web}</Link></li>
+              <li><Link href="/akademik" className="hover:text-brand-400 transition">{t.nav_academic}</Link></li>
+              <li><Link href="/photobooth" className="hover:text-brand-400 transition">{t.nav_photobooth}</Link></li>
             </ul>
           </div>
 
@@ -77,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>&copy; {new Date().getFullYear()} KamiDigitalin. {t.footer_rights}</p>
+          <p>&copy; {new Date().getFullYear()} KAMI Group. {t.footer_rights}</p>
           <p className="flex items-center gap-1 text-slate-400 font-medium">
             {t.footer_tagline}
           </p>

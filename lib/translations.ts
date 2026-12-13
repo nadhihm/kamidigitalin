@@ -3,17 +3,42 @@ export type Language = 'id' | 'en' | 'zh';
 export const translations = {
   id: {
     // Navigation
+    nav_portal: "Portal Utama",
     nav_home: "Beranda",
     nav_products: "Katalog Tools",
     nav_web: "Jasa Website",
     nav_academic: "Asistensi Tugas & Riset",
     nav_photobooth: "Sewa Photobooth",
+    nav_kamindustri: "Kamindustri",
     nav_testimonials: "Testimoni Klien",
     nav_faq: "FAQ",
     nav_contact: "Hubungi Kami",
     btn_consult: "Konsultasi WA",
+    btn_switch_brand: "Ganti Layanan",
 
-    // Banner & Hero
+    // Portal Gateway (/)
+    portal_badge: "EKOSISTEM LAYANAN TERPADU • KAMI GROUP",
+    portal_title_1: "Selamat Datang, Pilih Layanan ",
+    portal_title_2: "Sesuai Kebutuhan Anda",
+    portal_subtitle: "Satu pintu akses menuju tiga unit layanan spesialis kami: dokumentasi event & photobooth, solusi digital & akademik, hingga sistem & kebutuhan industri.",
+    portal_hint: "Klik salah satu kartu layanan di bawah untuk masuk ke halaman masing-masing",
+
+    portal_photo_tag: "EVENT & DOKUMENTASI",
+    portal_photo_title: "KAMIPHOTOIN",
+    portal_photo_desc: "Sewa photobooth profesional untuk wisuda, pernikahan, gathering & event kampus. Kamera Sony ZVE-10, lighting studio, iPad, & cetak foto instan.",
+    portal_photo_cta: "Masuk ke KamiPhotoin",
+
+    portal_digi_tag: "DIGITAL, AI & AKADEMIK",
+    portal_digi_title: "KAMIDIGITALIN",
+    portal_digi_desc: "Lisensi aplikasi premium bergaransi (12 Bulan & Lifetime), jasa pembuatan website bisnis, serta asistensi tugas, olah data statistik & Turnitin.",
+    portal_digi_cta: "Masuk ke KamiDigitalin",
+
+    portal_ind_tag: "SOLUSI & KEBUTUHAN INDUSTRI",
+    portal_ind_title: "KAMINDUSTRI",
+    portal_ind_desc: "Sistem monitoring produksi & maintenance, digitalisasi SOP & inventory pabrik, integrasi sensor IoT, analitik teknik, serta pengadaan sistem industri.",
+    portal_ind_cta: "Masuk ke Kamindustri",
+
+    // Banner & Hero (KamiDigitalin)
     announcement_msg: "KamiDigitalin — Partner Ekosistem Digital, Riset & Asistensi Tugas Terpercaya",
     badge_official: "LAYANAN RESMI • RESPON SERBA CEPAT • BERGARANSI AKTIF",
     hero_title_1: "Akselerasi Performa Digital & ",
@@ -41,7 +66,7 @@ export const translations = {
     // Pillars Section
     pillars_badge: "LOKOMOTIF LAYANAN",
     pillars_title: "Ekosistem Solusi KamiDigitalin",
-    pillars_desc: "Diintegrasikan khusus untuk mempercepat hasil kerja profesional, asistensi akademik, branding bisnis, dan dokumendasi event Anda.",
+    pillars_desc: "Diintegrasikan khusus untuk mempercepat hasil kerja profesional, asistensi akademik, branding bisnis, dan dokumentasi event Anda.",
     pillar1_title: "Aktivasi Tools & Software Premium",
     pillar1_desc: "Nikmati akses lisensi akun resmi berbagai aplikasi kecerdasan buatan, tools desain, cloud storage, dan media hiburan tanpa hambatan teknis.",
     pillar2_title: "Asistensi Tugas & Riset Akademik",
@@ -97,21 +122,59 @@ export const translations = {
     photo_hero_title: "Jasa Sewa Photobooth Event & Wisuda",
     photo_hero_subtitle: "Abadikan momen spesial wisuda, pernikahan, event kampus & ulang tahun bersama @kamiphotoin. Perlengkapan pro kamera Sony ZVE-10, lighting studio, iPad, & cetak cepat.",
 
+    // Kamindustri Page (/kamindustri)
+    ind_badge: "DIVISI SOLUSI & KEBUTUHAN INDUSTRI",
+    ind_hero_title: "Transformasi Operasional & Solusi Kebutuhan Industri Modern",
+    ind_hero_subtitle: "Kamindustri membantu pabrik, workshop, UKM manufaktur, hingga korporasi membangun sistem monitoring produksi, manajemen maintenance/inventory, integrasi IoT, dan pengolahan data teknik yang efisien.",
+    ind_cta_primary: "Konsultasi Kebutuhan Industri",
+    ind_cta_secondary: "Lihat Paket Solusi",
+    ind_services_badge: "KAPABILITAS UTAMA",
+    ind_services_title: "Layanan Terpadu untuk Dunia Industri",
+    ind_services_desc: "Dirancang praktis dan scalable sesuai alur kerja lapangan di pabrik, gudang, maupun operasional teknik perusahaan.",
+    ind_pkg_badge: "SKEMA IMPLEMENTASI",
+    ind_pkg_title: "Pilih Paket Sesuai Skala Operasional",
+    ind_pkg_desc: "Fleksibel untuk bengkel/UMKM manufaktur, tim proyek & capstone, hingga sistem terintegrasi tingkat pabrik.",
+
     // Footer
     footer_rights: "Hak Cipta Dilindungi Undang-Undang.",
     footer_tagline: "KamiDigitalin — Partner Transformasi Digital & Asistensi Terpercaya"
   },
   en: {
     // Navigation
+    nav_portal: "Main Portal",
     nav_home: "Home",
     nav_products: "Tools Catalog",
     nav_web: "Web Development",
     nav_academic: "Academic Support",
     nav_photobooth: "Photobooth Rental",
+    nav_kamindustri: "Kamindustri",
     nav_testimonials: "Client Reviews",
     nav_faq: "FAQ",
     nav_contact: "Contact Us",
     btn_consult: "Consult WA",
+    btn_switch_brand: "Switch Unit",
+
+    // Portal Gateway (/)
+    portal_badge: "UNIFIED SERVICE ECOSYSTEM • KAMI GROUP",
+    portal_title_1: "Welcome! Choose the Service ",
+    portal_title_2: "Tailored to Your Needs",
+    portal_subtitle: "One gateway to our three specialized divisions: event photobooth rental, digital tools & academic support, and industrial technology solutions.",
+    portal_hint: "Click any card below to enter the dedicated portal",
+
+    portal_photo_tag: "EVENTS & DOCUMENTATION",
+    portal_photo_title: "KAMIPHOTOIN",
+    portal_photo_desc: "Professional photobooth rental for graduations, weddings, gatherings & campus events. Sony ZVE-10 camera, studio lighting, iPad & instant photo prints.",
+    portal_photo_cta: "Enter KamiPhotoin",
+
+    portal_digi_tag: "DIGITAL, AI & ACADEMIC",
+    portal_digi_title: "KAMIDIGITALIN",
+    portal_digi_desc: "Guaranteed premium app licenses (12 Months & Lifetime), business website development, plus academic assignment support, data analytics & Turnitin.",
+    portal_digi_cta: "Enter KamiDigitalin",
+
+    portal_ind_tag: "INDUSTRIAL & ENGINEERING SOLUTIONS",
+    portal_ind_title: "KAMINDUSTRI",
+    portal_ind_desc: "Production & maintenance monitoring dashboards, plant inventory & workflow digitization, IoT sensor telemetry, engineering data analytics & industrial supply support.",
+    portal_ind_cta: "Enter Kamindustri",
 
     // Banner & Hero
     announcement_msg: "KamiDigitalin — Your Trusted Partner for Digital Tools, Web, Academic Support & Photobooth",
@@ -197,21 +260,59 @@ export const translations = {
     photo_hero_title: "Event & Graduation Photobooth Rental",
     photo_hero_subtitle: "Capture graduation, wedding, campus & birthday moments with @kamiphotoin. Sony ZVE-10 camera, studio lighting, iPad & fast print.",
 
+    // Kamindustri Page (/kamindustri)
+    ind_badge: "INDUSTRIAL SOLUTIONS & SYSTEMS DIVISION",
+    ind_hero_title: "Operational Digitization & Modern Industrial Solutions",
+    ind_hero_subtitle: "Kamindustri helps factories, workshops, manufacturing SMEs, and enterprises build production monitoring systems, maintenance/inventory workflows, IoT integration, and engineering analytics.",
+    ind_cta_primary: "Consult Industrial Needs",
+    ind_cta_secondary: "View Solution Packages",
+    ind_services_badge: "CORE CAPABILITIES",
+    ind_services_title: "Integrated Services for Industry",
+    ind_services_desc: "Built to be practical and scalable for real operations on plant floors, warehouses, and engineering teams.",
+    ind_pkg_badge: "IMPLEMENTATION TIERS",
+    ind_pkg_title: "Choose a Package for Your Operational Scale",
+    ind_pkg_desc: "Flexible for manufacturing SMEs, industrial engineering projects, up to factory-wide integrated systems.",
+
     // Footer
     footer_rights: "All Rights Reserved.",
     footer_tagline: "KamiDigitalin — Trusted Partner for Digital Transformation & Academic Growth"
   },
   zh: {
     // Navigation
+    nav_portal: "主门户",
     nav_home: "首页",
     nav_products: "工具目录",
     nav_web: "网站定制",
     nav_academic: "学术与作业辅导",
     nav_photobooth: "Photobooth 照相馆租赁",
+    nav_kamindustri: "Kamindustri 工业",
     nav_testimonials: "客户评价",
     nav_faq: "常见问题",
     nav_contact: "联系我们",
     btn_consult: "WhatsApp 咨询",
+    btn_switch_brand: "切换服务",
+
+    // Portal Gateway (/)
+    portal_badge: "综合服务生态平台 • KAMI GROUP",
+    portal_title_1: "欢迎光临，请选择符合您需求的 ",
+    portal_title_2: "专业服务板块",
+    portal_subtitle: "一站式入口通往我们的三大专业板块：活动 Photobooth 照相馆、数字工具与学术辅导、以及现代工业系统方案。",
+    portal_hint: "点击下方任意卡片进入对应服务主页",
+
+    portal_photo_tag: "活动拍摄与纪念",
+    portal_photo_title: "KAMIPHOTOIN",
+    portal_photo_desc: "毕业典礼、婚礼、聚会与校园活动的专业 Photobooth 租赁。配备索尼 ZVE-10 相机、影棚灯光、iPad 与照片即时打印。",
+    portal_photo_cta: "进入 KamiPhotoin",
+
+    portal_digi_tag: "数字工具、AI 与学术",
+    portal_digi_title: "KAMIDIGITALIN",
+    portal_digi_desc: "正版高级软件授权（1 年及终身）、企业网站开发，以及课程作业辅导、数据分析与 Turnitin 查重服务。",
+    portal_digi_cta: "进入 KamiDigitalin",
+
+    portal_ind_tag: "工业系统与行业需求",
+    portal_ind_title: "KAMINDUSTRI",
+    portal_ind_desc: "生产与设备维护监控看板、工厂库存与流程数字化、IoT 传感器集成、工程数据分析与工业软件配套支持。",
+    portal_ind_cta: "进入 Kamindustri",
 
     // Banner & Hero
     announcement_msg: "KamiDigitalin — 值得信赖的数字工具、网站建设、学术辅导与 Photobooth 生态平台",
@@ -296,6 +397,19 @@ export const translations = {
     // Photobooth Page (/photobooth)
     photo_hero_title: "活动与毕业典礼 Photobooth 照相馆租赁",
     photo_hero_subtitle: "与 @kamiphotoin 一起记录毕业、婚礼、校园与生日精彩瞬间。配备索尼 ZVE-10 专业相机、灯光、iPad 与即时照片打印。",
+
+    // Kamindustri Page (/kamindustri)
+    ind_badge: "工业解决方案与系统事业部",
+    ind_hero_title: "现代工业运营数字化与综合解决方案",
+    ind_hero_subtitle: "Kamindustri 协助工厂、车间、制造型中小企业及大型企业构建生产监控看板、设备维保/库存系统、IoT 集成与工程数据分析。",
+    ind_cta_primary: "咨询工业解决方案",
+    ind_cta_secondary: "查看方案套餐",
+    ind_services_badge: "核心技术能力",
+    ind_services_title: "面向工业界的一体化服务",
+    ind_services_desc: "立足车间、仓库与工程团队的实际业务流，打造实用、可扩展的工业数字化工具。",
+    ind_pkg_badge: "实施合作方案",
+    ind_pkg_title: "选择适合您运营规模的套餐",
+    ind_pkg_desc: "灵活支持中小型制造企业、工业工程项目以及全厂级系统集成。",
 
     // Footer
     footer_rights: "版权所有。",
