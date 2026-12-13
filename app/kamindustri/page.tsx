@@ -11,8 +11,6 @@ import {
   Globe,
   Check,
   MessageCircle,
-  ShieldCheck,
-  Zap,
   ArrowDown,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -25,145 +23,139 @@ export default function KamindustriPage() {
   const getWaUrl = (topic: string) => {
     const text =
       lang === 'en'
-        ? `Hello Kamindustri, I would like to consult regarding *${topic}* for our industrial / operational needs. Please share details on flow and estimation.`
+        ? `Hello Kamindustri, I would like to consult regarding *${topic}* for our operational needs.`
         : lang === 'zh'
-        ? `您好 Kamindustri，我想针对工业与运营需求咨询 *${topic}*。请提供方案流程与报价说明。`
-        : `Halo Kamindustri, saya ingin konsultasi mengenai *${topic}* untuk kebutuhan industri / operasional kami. Mohon info alur pengerjaan & estimasinya. Terima kasih!`;
+        ? `您好 Kamindustri，我想咨询 *${topic}*。`
+        : `Halo Kamindustri, saya ingin diskusi mengenai *${topic}* untuk kebutuhan kami. Mohon info detail & estimasinya.`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   };
 
   const capabilities = [
     {
       icon: Activity,
-      color: 'bg-amber-50 text-amber-600 border-amber-200',
       title:
         lang === 'en'
-          ? 'Production & KPI Monitoring Dashboard'
+          ? 'Production & KPI Monitoring'
           : lang === 'zh'
-          ? '生产与 KPI 实时监控看板'
-          : 'Dashboard Monitoring Produksi & KPI',
+          ? '生产与 KPI 监控看板'
+          : 'Dashboard Monitoring Produksi',
       desc:
         lang === 'en'
-          ? 'Monitor daily output, machine downtime, OEE, and shift performance in real-time from desktop or mobile.'
+          ? 'Track daily output, downtime, and shift performance directly from web dashboards.'
           : lang === 'zh'
-          ? '在电脑或手机端实时监控每日产量、设备停机时间、OEE 与班组绩效。'
-          : 'Pantau output harian, downtime mesin, OEE, dan performa tiap shift secara real-time melalui web.',
+          ? '实时跟踪每日产量、停机时间与班组绩效。'
+          : 'Pantau target vs hasil produksi harian, downtime mesin, dan performa shift lewat web.',
       points:
         lang === 'en'
-          ? ['Real-time target vs actual tracking', 'Automatic shift & daily PDF/Excel export']
+          ? ['Target vs actual output tracking', 'Daily PDF/Excel shift reports']
           : lang === 'zh'
-          ? ['目标与实际产量实时对比', '一键导出日报与班报 PDF/Excel']
-          : ['Tracking target vs aktual produksi', 'Ekspor laporan harian PDF / Excel otomatis'],
+          ? ['目标与实际产量对比', '日报表 PDF/Excel 导出']
+          : ['Rekap target vs realisasi produksi', 'Export laporan harian PDF / Excel'],
     },
     {
       icon: Wrench,
-      color: 'bg-slate-100 text-slate-700 border-slate-300',
       title:
         lang === 'en'
-          ? 'Asset & Maintenance Management (CMMS)'
+          ? 'Maintenance & Asset Logs (CMMS)'
           : lang === 'zh'
-          ? '设备维保与资产管理系统 (CMMS)'
-          : 'Sistem Maintenance & Aset (CMMS)',
+          ? '设备维保与资产台账'
+          : 'Pencatatan Maintenance & Aset',
       desc:
         lang === 'en'
-          ? 'Preventive maintenance scheduling, breakdown repair logs, and machine servicing alerts to prevent costly halts.'
+          ? 'Preventive maintenance schedules, repair histories, and asset QR tagging.'
           : lang === 'zh'
-          ? '预防性维保排程、故障维修台账及保养到期提醒，降低突发停机风险。'
-          : 'Jadwal preventive maintenance, histori perbaikan kerusakan, dan pengingat servis berkala mesin.',
+          ? '预防性维保排程、维修记录及设备二维码台账。'
+          : 'Jadwal servis berkala mesin, riwayat perbaikan kerusakan, dan label QR aset.',
       points:
         lang === 'en'
-          ? ['Work order & technician tracking', 'Machine history & QR asset tagging']
+          ? ['Work order & technician history', 'Scheduled maintenance alerts']
           : lang === 'zh'
-          ? ['维修工单与技术员派单追踪', '设备履历与二维码资产标签']
-          : ['Alur work order & catatan teknisi', 'Histori mesin & label QR kode aset'],
+          ? ['维修工单与技术员记录', '定期保养提醒']
+          : ['Catatan work order & teknisi', 'Pengingat jadwal maintenance'],
     },
     {
       icon: PackageCheck,
-      color: 'bg-cyan-50 text-cyan-600 border-cyan-200',
       title:
         lang === 'en'
-          ? 'Warehouse, Sparepart & Procurement Flow'
+          ? 'Warehouse & Sparepart Control'
           : lang === 'zh'
-          ? '仓储备件与采购审批数字化'
-          : 'Inventory Gudang, Sparepart & Pengadaan',
+          ? '仓库备件与采购管理'
+          : 'Kontrol Stok Gudang & Pengadaan',
       desc:
         lang === 'en'
-          ? 'Manage raw materials, minimum stock alerts, incoming/outgoing goods, and transparent multi-level PO approvals.'
+          ? 'Control raw materials, sparepart balances, minimum stock warnings, and PO approvals.'
           : lang === 'zh'
-          ? '管理原材料与备件库存、安全库存预警、出入库流水及透明的多级采购审批流。'
-          : 'Kontrol stok bahan baku & sparepart, peringatan stok minimum, keluar-masuk barang & approval pengadaan.',
+          ? '管理原材料、备件库存、低库存提醒及采购审批。'
+          : 'Pencatatan keluar-masuk bahan baku & sparepart, batas stok aman, dan approval PO.',
       points:
         lang === 'en'
-          ? ['Low-stock automatic notifications', 'Multi-step purchase approval trail']
+          ? ['Low stock alerts', 'Clear item request & approval flow']
           : lang === 'zh'
-          ? ['安全库存自动预警通知', '可追溯的多级采购审批记录']
-          : ['Notifikasi otomatis saat stok menipis', 'Audit trail persetujuan barang rapi'],
+          ? ['低库存自动提醒', '清晰的领料与审批记录']
+          : ['Peringatan saat stok menipis', 'Alur permintaan & persetujuan barang'],
     },
     {
       icon: Cpu,
-      color: 'bg-indigo-50 text-indigo-600 border-indigo-200',
       title:
         lang === 'en'
-          ? 'IoT Sensor Telemetry & Instant Alerts'
+          ? 'IoT Sensor & Telemetry Alerts'
           : lang === 'zh'
-          ? 'IoT 传感器遥测与即时告警'
-          : 'Integrasi Sensor IoT & Alert Otomatis',
+          ? '传感器集成与异常告警'
+          : 'Integrasi Sensor & Notifikasi WA',
       desc:
         lang === 'en'
-          ? 'Connect temperature, humidity, pressure, or production counter sensors directly to dashboards and WhatsApp alerts.'
+          ? 'Log temperature, humidity, pressure, or line counters with WhatsApp threshold alerts.'
           : lang === 'zh'
-          ? '接入温度、湿度、压力或产线计数传感器，实时上云并支持 WhatsApp 自动异常告警。'
-          : 'Hubungkan sensor suhu, kelembapan, getaran, atau counter produksi ke dashboard dengan notifikasi darurat ke WA.',
+          ? '采集温度、湿度、压力或产线计数并在异常时发 WhatsApp 告警。'
+          : 'Rekam data suhu, kelembapan, tekanan, atau counter produksi plus alert WhatsApp saat anomali.',
       points:
         lang === 'en'
-          ? ['24/7 automated threshold alerting', 'Historical telemetry chart logging']
+          ? ['Continuous logging charts', 'WhatsApp alert on anomalies']
           : lang === 'zh'
-          ? ['7x24 小时阈值异常自动报警', '历史传感器数据曲线记录']
-          : ['Alert otomatis 24/7 jika melewati batas aman', 'Rekam grafik histori data lapangan'],
+          ? ['历史数据趋势图', '异常即时 WhatsApp 告警']
+          : ['Grafik histori pembacaan sensor', 'Kirim notif ke WA bila lewat batas'],
     },
     {
       icon: BarChart3,
-      color: 'bg-emerald-50 text-emerald-600 border-emerald-200',
       title:
         lang === 'en'
-          ? 'Engineering Analytics & Quality Control'
+          ? 'Engineering & QC Data Processing'
           : lang === 'zh'
-          ? '工程数据分析与质量控制 (QC)'
-          : 'Analitik Teknik & Quality Control',
+          ? '工程与品控数据分析'
+          : 'Pengolahan Data Teknik & QC',
       desc:
         lang === 'en'
-          ? 'Process capability analysis, Six Sigma / SPC charts, supply chain optimization, and custom Python/Excel automation.'
+          ? 'Statistical Process Control (SPC), calculation tools, and Excel/Python reporting automation.'
           : lang === 'zh'
-          ? '制程能力分析、SPC 控制图、供应链优化以及定制 Python / Excel 自动化报表工具。'
-          : 'Analisis SPC / Quality Control, efisiensi rantai pasok, serta otomasi kalkulasi data dengan Python / Excel VBA.',
+          ? '制程控制分析 (SPC) 与 Excel/Python 自动化报表工具。'
+          : 'Pengolahan data Quality Control (SPC), optimasi proses, dan otomasi laporan Excel VBA / Python.',
       points:
         lang === 'en'
-          ? ['Automated QC control charts', 'Production & cost optimization models']
+          ? ['Automated QC control charts', 'Custom Python / Excel macros']
           : lang === 'zh'
-          ? ['自动化 QC 质量控制图表', '生产排程与成本优化模型']
-          : ['Grafik kendali mutu QC otomatis', 'Pemodelan efisiensi produksi & biaya'],
+          ? ['QC 控制图表生成', '定制 Python / Excel 工具']
+          : ['Grafik kendali mutu QC otomatis', 'Skrip Python / Excel Macro custom'],
     },
     {
       icon: Globe,
-      color: 'bg-orange-50 text-orange-600 border-orange-200',
       title:
         lang === 'en'
-          ? 'B2B Industrial Profile & Vendor Portal'
+          ? 'B2B Profile & Internal SOP Portal'
           : lang === 'zh'
-          ? 'B2B 工业官网与内部协作门户'
-          : 'Website B2B Industri & Portal Internal',
+          ? '工业企业官网与内部门户'
+          : 'Website B2B & Portal SOP Internal',
       desc:
         lang === 'en'
-          ? 'Build trustworthy B2B company profiles, product specification catalogs, and internal document/SOP portals.'
+          ? 'Company website with B2B product catalog, RFQ forms, or internal employee document portal.'
           : lang === 'zh'
-          ? '打造专业可靠的工业 B2B 企业官网、产品规格目录与内部 SOP 文档管理门户。'
-          : 'Pembuatan company profile B2B perusahaan industri, katalog spesifikasi produk, hingga portal dokumen SOP internal.',
+          ? '工业产品展示官网、询盘表单及内部文档门户。'
+          : 'Website company profile perusahaan industri, katalog RFQ penawaran, & portal dokumen internal.',
       points:
         lang === 'en'
-          ? ['Professional B2B catalog & RFQ forms', 'Role-based internal document portal']
+          ? ['Product specs & inquiry form', 'Role-based document access']
           : lang === 'zh'
-          ? ['专业 B2B 目录与询盘表单', '分级权限内部文档库门户']
-          : ['Katalog produk B2B & form RFQ penawaran', 'Portal dokumen & SOP berbasis hak akses'],
+          ? ['规格目录与询盘表', '分级权限文档查阅']
+          : ['Katalog spesifikasi & form penawaran', 'Akses dokumen internal per divisi'],
     },
   ];
 
@@ -171,184 +163,139 @@ export default function KamindustriPage() {
     {
       name:
         lang === 'en'
-          ? 'Starter Automation & Analytics'
+          ? 'Data Tools & Automation'
           : lang === 'zh'
-          ? '基础自动化与分析工具'
-          : 'Starter Tools & Automasi Data',
-      badge: 'UKM / WORKSHOP',
+          ? '数据工具与报表自动化'
+          : 'Tools Data & Automasi',
+      badge: 'STARTER',
       price: 'Mulai Rp 750.000',
       desc:
         lang === 'en'
-          ? 'Fast operational tools for workshops, SMEs, QC reporting, or industrial engineering capstone projects.'
+          ? 'Practical tools for SMEs, workshops, QC calculation sheets, or technical reports.'
           : lang === 'zh'
-          ? '适合小型制造企业、车间、QC 报表或工业工程项目的高效轻量化工具。'
-          : 'Cocok untuk UKM manufaktur, bengkel, otomasi rekap produksi Excel/Python, atau proyek teknik industri.',
+          ? '适合中小企业、车间及工程项目的轻量化报表与计算工具。'
+          : 'Cocok untuk UKM manufaktur, bengkel, otomasi rekap Excel/Python, atau kebutuhan teknik.',
       popular: false,
       features: [
-        'Template Dashboard Produksi / QC Interaktif',
-        'Otomasi Rekap Data (Excel Macro / Python)',
-        'Sistem Input & Laporan PDF/CSV',
-        'Panduan Penggunaan & Garansi Revisi',
+        'Dashboard Rekap Produksi / QC Interaktif',
+        'Otomasi Laporan (Excel VBA / Python)',
+        'Format Export PDF & Spreadsheet',
+        'Panduan Penggunaan & Revisi',
       ],
     },
     {
       name:
         lang === 'en'
-          ? 'Custom Operational Web System'
+          ? 'Operational Web System'
           : lang === 'zh'
           ? '定制工业运营 Web 系统'
-          : 'Custom Sistem Web Operasional',
-      badge: 'MOST POPULAR',
+          : 'Sistem Web Operasional',
+      badge: 'POPULER',
       price: 'Mulai Rp 2.500.000',
       desc:
         lang === 'en'
-          ? 'Complete web application for warehouse inventory, CMMS maintenance tracking, or real-time plant KPIs.'
+          ? 'Custom web dashboard for inventory control, maintenance logs, or production tracking.'
           : lang === 'zh'
-          ? '适用于仓库库存、设备维保 CMMS 或车间 KPI 实时监控的完整 Web 应用。'
-          : 'Aplikasi web lengkap untuk inventory gudang, tracking maintenance (CMMS), atau dashboard produksi multi-user.',
+          ? '适用于库存控制、维保台账或生产追踪的定制 Web 系统。'
+          : 'Aplikasi web untuk kontrol stok gudang, jadwal maintenance, atau monitoring output produksi.',
       popular: true,
       features: [
-        'Full Custom Web Dashboard (Mobile & Desktop)',
-        'Manajemen Role User (Admin, Operator, Manager)',
-        'Integrasi QR Code / Export Laporan Instan',
-        'Free Setup Cloud Server & Domain .COM / Custom',
-        'Support & Maintenance Pendampingan 1 Bulan',
+        'Web Dashboard Akses HP & Desktop',
+        'Hak Akses Admin, Operator & Manager',
+        'Dukungan Barcode / QR & Export Laporan',
+        'Setup Cloud Server & Domain',
+        'Pendampingan Teknis 1 Bulan',
       ],
     },
     {
       name:
         lang === 'en'
-          ? 'Enterprise IoT & Plant Integration'
+          ? 'Custom Integration & IoT'
           : lang === 'zh'
-          ? '企业级 IoT 与全厂系统集成'
-          : 'Enterprise IoT & Integrasi Pabrik',
-      badge: 'ENTERPRISE',
-      price: 'Custom Penawaran',
+          ? '定制集成与 IoT 方案'
+          : 'Integrasi Custom & IoT',
+      badge: 'CUSTOM',
+      price: 'Sesuai Lingkup Proyek',
       desc:
         lang === 'en'
-          ? 'End-to-end solution connecting IoT field sensors, multi-department workflows, and ERP/API integration.'
+          ? 'Tailored integration connecting field sensors, internal approvals, and existing databases.'
           : lang === 'zh'
-          ? '端到端方案：连接现场 IoT 传感器、跨部门审批流与企业 ERP/API 对接。'
-          : 'Solusi menyeluruh menghubungkan sensor IoT lapangan, portal approval lintas divisi, hingga integrasi API/ERP.',
+          ? '按需连接现场传感器、多级审批与现有数据库系统。'
+          : 'Pengembangan khusus yang menghubungkan sensor lapangan, approval lintas bagian, atau sistem internal.',
       popular: false,
       features: [
-        'Integrasi Sensor IoT & Alert WhatsApp/Telegram',
-        'Arsitektur Database Skala Besar & Keamanan Ketat',
-        'Portal Dokumen, Audit Trail & Approval Digital',
-        'Training Tim Lapangan & SLA Support Prioritas',
+        'Integrasi Sensor & Alert WhatsApp',
+        'Portal Dokumen & Audit Trail Approval',
+        'Penyesuaian Alur Kerja Lapangan',
+        'Training Pemakaian untuk Tim',
       ],
     },
   ];
 
   return (
     <div className="space-y-14 pb-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white pt-10 sm:pt-14 pb-14 sm:pb-16 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold text-[11px] uppercase tracking-wider">
-                <Factory className="w-3.5 h-3.5 text-amber-400" />
-                {t.ind_badge}
-              </div>
-
-              <h1 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white leading-[1.15] tracking-tight">
-                {t.ind_hero_title}
-              </h1>
-
-              <p className="text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                {t.ind_hero_subtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                <a
-                  href={getWaUrl('Konsultasi Solusi & Kebutuhan Industri')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition-all"
-                >
-                  <MessageCircle className="w-4 h-4" /> {t.ind_cta_primary}
-                </a>
-                <a
-                  href="#paket-industri"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-all"
-                >
-                  <ArrowDown className="w-4 h-4 text-amber-400" /> {t.ind_cta_secondary}
-                </a>
-              </div>
+      {/* Clean Industrial Header Banner */}
+      <section className="bg-slate-900 text-white pt-10 sm:pt-14 pb-14 border-b border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-800 border border-slate-700 text-amber-400 font-bold text-[11px] uppercase tracking-wider">
+              <Factory className="w-3.5 h-3.5" />
+              {t.ind_badge}
             </div>
 
-            {/* Right Spec Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 space-y-4 shadow-2xl">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-700">
-                  <span className="text-xs font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Zap className="w-4 h-4" /> INDUSTRIAL READY STACK
-                  </span>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    CUSTOMIZABLE
-                  </span>
-                </div>
+            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight tracking-tight">
+              {t.ind_hero_title}
+            </h1>
 
-                <div className="space-y-3 text-xs">
-                  <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80 flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-white">Monitoring Produksi & OEE</div>
-                      <div className="text-slate-400 text-[11px]">Web Dashboard + Export Otomatis</div>
-                    </div>
-                    <span className="font-extrabold text-amber-400">Real-Time</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80 flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-white">Maintenance & Inventory (CMMS)</div>
-                      <div className="text-slate-400 text-[11px]">QR Asset + Kontrol Stok Sparepart</div>
-                    </div>
-                    <span className="font-extrabold text-cyan-400">Terstruktur</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80 flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-white">IoT Telemetry & WA Alert</div>
-                      <div className="text-slate-400 text-[11px]">Notifikasi Anomali Suhu / Mesin</div>
-                    </div>
-                    <span className="font-extrabold text-emerald-400">24/7 Active</span>
-                  </div>
-                </div>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              {t.ind_hero_subtitle}
+            </p>
 
-                <div className="pt-2 flex items-center gap-2 text-[11px] text-slate-400">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Dibangun fleksibel menyesuaikan SOP lapangan perusahaan Anda.</span>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={getWaUrl('Konsultasi Kebutuhan Industri')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition"
+              >
+                <MessageCircle className="w-4 h-4" /> {t.ind_cta_primary}
+              </a>
+              <a
+                href="#paket-industri"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition"
+              >
+                <ArrowDown className="w-4 h-4 text-slate-400" /> {t.ind_cta_secondary}
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* Capabilities Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px] uppercase tracking-wider">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-2xl space-y-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
             {t.ind_services_badge}
           </span>
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
             {t.ind_services_title}
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto">
+          <p className="text-slate-600 text-sm">
             {t.ind_services_desc}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {capabilities.map((cap, idx) => {
             const IconComp = cap.icon;
             return (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs hover:shadow-md card-hover-effect flex flex-col justify-between space-y-4"
+                className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-slate-300 hover:shadow-md transition"
               >
                 <div className="space-y-3">
-                  <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${cap.color}`}>
-                    <IconComp className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                    <IconComp className="w-5 h-5" />
                   </div>
                   <h3 className="font-heading font-bold text-base text-slate-900">{cap.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{cap.desc}</p>
@@ -365,9 +312,9 @@ export default function KamindustriPage() {
                   href={getWaUrl(cap.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 pt-1"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-amber-600 pt-1 transition"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" /> Diskusikan Layanan Ini &rarr;
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-600" /> Tanya via WhatsApp &rarr;
                 </a>
               </div>
             );
@@ -376,37 +323,31 @@ export default function KamindustriPage() {
       </section>
 
       {/* Solution Packages */}
-      <section id="paket-industri" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block px-3 py-0.5 rounded-full bg-slate-900 text-amber-400 font-bold text-[11px] uppercase tracking-wider">
+      <section id="paket-industri" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 scroll-mt-24">
+        <div className="max-w-2xl space-y-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
             {t.ind_pkg_badge}
           </span>
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
             {t.ind_pkg_title}
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto">
+          <p className="text-slate-600 text-sm">
             {t.ind_pkg_desc}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {packages.map((pkg, idx) => (
             <div
               key={idx}
-              className={`bg-white border rounded-2xl p-6 flex flex-col justify-between space-y-5 relative transition-all duration-200 ${
+              className={`bg-white border rounded-2xl p-6 flex flex-col justify-between space-y-5 relative transition ${
                 pkg.popular
-                  ? 'border-amber-500 shadow-xl shadow-amber-500/10 ring-2 ring-amber-500/20'
-                  : 'border-slate-200 shadow-xs hover:shadow-md'
+                  ? 'border-amber-500 shadow-lg ring-1 ring-amber-500/30'
+                  : 'border-slate-200 hover:shadow-md'
               }`}
             >
-              {pkg.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shadow-xs">
-                  RECOMMENDED
-                </span>
-              )}
-
               <div className="space-y-4">
-                <span className="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 uppercase">
+                <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded uppercase ${pkg.popular ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}`}>
                   {pkg.badge}
                 </span>
 
@@ -416,7 +357,7 @@ export default function KamindustriPage() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">Estimasi Investasi</span>
+                  <span className="text-[10px] text-slate-400 font-semibold block uppercase">Estimasi Biaya</span>
                   <span className="font-heading font-extrabold text-2xl text-slate-900">{pkg.price}</span>
                 </div>
 
@@ -436,11 +377,11 @@ export default function KamindustriPage() {
                 rel="noopener noreferrer"
                 className={`w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition ${
                   pkg.popular
-                    ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs'
-                    : 'bg-slate-900 hover:bg-slate-800 text-white shadow-xs'
+                    ? 'bg-amber-500 hover:bg-amber-600 text-slate-950'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white'
                 }`}
               >
-                <MessageCircle className="w-4 h-4" /> Konsultasi & Penawaran WA
+                <MessageCircle className="w-4 h-4" /> Konsultasi WA
               </a>
             </div>
           ))}

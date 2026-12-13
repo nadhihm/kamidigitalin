@@ -76,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>&copy; {new Date().getFullYear()} KAMI Group. {t.footer_rights}</p>
+          <p>&copy; {new Date().getFullYear()} KamiGroup. {t.footer_rights}</p>
           <p className="flex items-center gap-1 text-slate-400 font-medium">
             {t.footer_tagline}
           </p>

@@ -3,15 +3,15 @@ import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 
 export const metadata: Metadata = {
-  title: "KamiDigitalin - Solusi Digital Terpadu untuk Kebutuhan Anda",
-  description: "KamiDigitalin adalah platform digital terpercaya di Indonesia: penyedia bantuan aktivasi produk digital legal, bimbingan riset & metodologi akademik, serta pembuatan website modern.",
-  keywords: ["KamiDigitalin", "produk digital", "chatgpt plus", "jasa pembuatan website", "bimbingan skripsi", "olah data spss", "smartpls"],
-  authors: [{ name: "KamiDigitalin" }],
+  title: "KamiGroup — KamiPhotoin, KamiDigitalin & Kamindustri",
+  description: "Portal resmi KamiGroup: sewa photobooth KamiPhotoin, produk digital & asistensi riset KamiDigitalin, serta solusi sistem industri Kamindustri.",
+  keywords: ["KamiGroup", "KamiPhotoin", "KamiDigitalin", "Kamindustri", "sewa photobooth", "aplikasi premium", "jasa website", "sistem industri"],
+  authors: [{ name: "KamiGroup" }],
   openGraph: {
-    title: "KamiDigitalin - Solusi Digital Terpadu",
-    description: "Platform terpadu produk digital legal, bimbingan akademik & olah data, serta jasa website profesional.",
-    url: "https://kamidigitalin.com/",
-    siteName: "KamiDigitalin",
+    title: "KamiGroup — KamiPhotoin, KamiDigitalin & Kamindustri",
+    description: "Portal resmi KamiGroup untuk layanan event photobooth, produk digital & website, serta kebutuhan sistem industri.",
+    url: "https://kamigroup.vercel.app/",
+    siteName: "KamiGroup",
     locale: "id_ID",
     type: "website",
   },

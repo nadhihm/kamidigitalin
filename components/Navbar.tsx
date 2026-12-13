@@ -96,7 +96,7 @@ export default function Navbar() {
               {isPhotobooth
                 ? 'KamiPhotoin — Sewa Photobooth Event & Wisuda (@kamiphotoin)'
                 : isKamindustri
-                ? 'Kamindustri — Solusi Digitalisasi, Monitoring & Kebutuhan Industri'
+                ? 'Kamindustri — Sistem Kerja & Kebutuhan Industri'
                 : t.announcement_msg}
             </span>
           </div>
