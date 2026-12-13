@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 
@@ -26,6 +27,7 @@ export default function RootLayout({
     <html lang="id" className="scroll-smooth">
       <body className="bg-white text-slate-900 antialiased font-sans selection:bg-brand-500 selection:text-white">
         <ClientProviders>{children}</ClientProviders>
+        <Analytics />
       </body>
     </html>
   );
